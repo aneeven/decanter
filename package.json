@@ -1,0 +1,87 @@
+{
+  "name": "@aneeven/decanter",
+  "version": "0.1.0",
+  "description": "A friendly, reliable task runner for any batch job — hand it your items and a single handler, and get concurrency, rate limiting, automatic retries, and crash-safe resume out of the box, plus a live terminal dashboard so you always see what's happening.",
+  "type": "module",
+  "license": "MIT",
+  "author": "aneeven <aneeven@canyon.com>",
+  "homepage": "https://github.com/USERNAME/decanter#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/USERNAME/decanter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/USERNAME/decanter/issues"
+  },
+  "keywords": [
+    "queue",
+    "rate-limit",
+    "throttle",
+    "retry",
+    "concurrency",
+    "batch",
+    "task-runner",
+    "cli",
+    "dashboard"
+  ],
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "packageManager": "pnpm@10.22.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./dashboard": {
+      "types": "./dist/src/dashboard/attach.d.ts",
+      "default": "./dist/src/dashboard/attach.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "decanter": "./dist/src/cli/main.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint ./src --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm run build && pnpm run test"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.11.0",
+    "commander": "^14.0.0",
+    "ink": "^6.0.0",
+    "picocolors": "^1.1.1",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.34.0",
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.1",
+    "eslint-plugin-import": "^2.32.0",
+    "ink-testing-library": "^4.0.0",
+    "prettier": "^3.6.2",
+    "tsx": "^4.23.0",
+    "typescript": "5.9.2",
+    "typescript-eslint": "^8.40.0",
+    "vitest": "^4.0.8"
+  }
+}
